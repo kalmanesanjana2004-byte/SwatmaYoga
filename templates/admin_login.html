@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Swatma Yoga & Therapy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #faf7f2;
+      --sage: #7c9070;
+      --olive: #4a5e3a;
+      --olive-dark: #3a4d2c;
+      --gold: #c9a84c;
+      --charcoal: #2c2c2c;
+      --beige: #d4c4a8;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+      padding: 2.8rem 2.5rem;
+      width: 100%;
+      max-width: 420px;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--olive);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .logo h1 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--olive);
+      line-height: 1.2;
+    }
+    .logo p {
+      font-size: 0.82rem;
+      color: #888;
+      margin-top: 0.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--beige);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      outline: none;
+      margin-bottom: 1.2rem;
+    }
+    input:focus { border-color: var(--sage); background: #fff; }
+    .error-box {
+      background: #fff0f0;
+      border: 1.5px solid #f5c6cb;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+      color: #c0392b;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--olive);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+    button[type="submit"]:hover { background: var(--olive-dark); }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--sage);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon">🧘</div>
+      <h1>Swatma Yoga</h1>
+      <p>Owner Admin Panel</p>
+    </div>
+
+    {% if error %}
+    <div class="error-box">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/admin/login">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required placeholder="Enter username" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="Enter password" />
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <a class="back-link" href="/">← Back to website</a>
+  </div>
+</body>
+</html>
